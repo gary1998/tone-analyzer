@@ -1,0 +1,46 @@
+seed: 42
+
+preprocess:
+  lowercase: true
+  strip_urls: true
+  strip_punctuation: true
+  strip_numbers: true
+  keep_hashtags: true
+  stopwords: english
+
+features:
+  tone:
+    use_vader: true
+    use_ibm_watson: false
+  semantic:
+    model_name: all-MiniLM-L6-v2
+    normalize_l2: true
+  behavioral:
+    columns:
+      likes_count: likes_count
+      follows_known: follows_known
+      engagement_entropy: engagement_entropy
+    normalize: true
+
+fusion:
+  method: concat
+  standardize: true
+
+umap:
+  n_neighbors: 30
+  min_dist: 0.1
+  n_components: 2
+  metric: cosine
+
+cluster:
+  method: hdbscan
+  kmeans_k: 8
+  hdbscan:
+    min_cluster_size: 15
+    min_samples: 10
+    cluster_selection_epsilon: 0.0
+
+visualize:
+  dpi: 140
+  figsize: [8, 6]
+  palette: tab10
